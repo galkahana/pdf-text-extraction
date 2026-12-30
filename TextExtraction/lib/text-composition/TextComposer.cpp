@@ -1054,12 +1054,6 @@ void TextComposer::ComposeDocument(const ParsedTextPlacementList& inTextPlacemen
     ParagraphBox paragraph = { { 0, 0, 0, 0 }, {} };
 
     //
-    // ... номера в начале параграфа учитывать не будем
-    //
-    bool startsWithNumber = IsNumber(itCommands->text);
-    bool shouldSubtractNumberPosition = IsNumberAndDot(itCommands->text);
-
-    //
     // Пропускаем итемы, которые не относятся к тексту сценария
     //
     while (itCommands != sortedTextCommands.end() && !IsScript(*itCommands, pageParameters)) {
@@ -1072,6 +1066,12 @@ void TextComposer::ComposeDocument(const ParsedTextPlacementList& inTextPlacemen
     if (itCommands == sortedTextCommands.end()) {
         return;
     }
+
+    //
+    // Проверяем нумерацию первой строки только после пропуска номера страницы.
+    //
+    bool startsWithNumber = IsNumber(itCommands->text);
+    bool shouldSubtractNumberPosition = IsNumberAndDot(itCommands->text);
 
     ParsedTextPlacement& latestItem = *itCommands;
     CopyBox(itCommands->globalBbox, lineBox);
